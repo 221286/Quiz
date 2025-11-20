@@ -1,6 +1,7 @@
 package com.example.quiz.Controller;
 
 
+import com.example.quiz.Entity.AnswerWrapper;
 import com.example.quiz.Entity.Question;
 import com.example.quiz.Entity.QuestionWrapper;
 import com.example.quiz.Entity.Quiz;
@@ -30,5 +31,10 @@ public class QuizController {
     @GetMapping("/quizQuest/{id}")
     public ResponseEntity<List<QuestionWrapper>> getAllQuestion(@PathVariable Integer id){
         return quizService.getQuizQuestion(id);
+    }
+    @PostMapping("/countScore/{id}")
+    public ResponseEntity<Integer> getScore(@RequestBody List<AnswerWrapper> answerWrapper,
+                                            @PathVariable Integer id){
+      return   quizService.getQuizScore(answerWrapper,id);
     }
 }
